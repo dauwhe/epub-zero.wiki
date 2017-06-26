@@ -3,17 +3,15 @@
 
 ## Motivations
 
-I didn’t realize it until last night, but a few ideas have been percolating in my unconscious for a while, and I think it’s mostly accidental.
+As an EPUB author, why do I need to know the mime-type of a WOFF font? Why must I spend so much time building data structures who's only purpose is to allow reading systems to avoid parsing the content documents? 
 
-I’ve been thinking about epubcheck and validation, and unzipped vs zipped files.
-
-I’ve been thinking about authors vs developers, and how the web seems to be more and more oriented around web devs as their primary constituency as it gets more complex. But the only people who really should matter are readers and writers—the rest of us are here to support them.
+I’ve been thinking about authors vs developers, and how the web seems to be more and more oriented around web developers as its primary constituency. 
 
 I’ve been thinking about Hadrien and [Readium2 and manifests](https://github.com/readium/webpub-manifest). And how JSON is a really terrible format for humans to author. And I was wondering how might we avoid basing all of digital publishing on monolithic, complex JSON files.
 
-And I was looking at the [web packaging draft](https://github.com/WICG/webpackage) again last night while reviewing Leonard’s slides. The result of web packaging is a binary file (there’s a “diagnostic” JSON format for humans to use when discussing it, but the real thing is binary and inscrutable). And the format depends on having byte offsets to each component of the package, which a human could never author. The packaging is purely the result of an automated process.
+And I was looking at the [web packaging draft](https://github.com/WICG/webpackage). The result of web packaging is a binary file (there’s a “diagnostic” JSON format for humans to use when discussing it, but the real thing is binary and inscrutable). And the format depends on having byte offsets to each component of the package, which a human could never author. The packaging is purely the result of an automated process.
 
-And that was the “aha!” moment. Why are humans tinkering with information meant only for computers? Why am I responsible for EPUB spines and manifests? Why can I make a perfectly valid EPUB where the spine order is different than the nav order? Why is it my responsibility to know the mime-type of WOFF Fonts? And the answer is that I shouldn’t be doing any of these things, just as when I make a zip file I control the input, but I don’t actually write the zip header files.
+And that was the “aha!” moment. Why are humans tinkering with information meant only for computers? Why am I responsible for EPUB spines and manifests? Why can I make a perfectly valid EPUB where the spine order is different than the nav order? And the answer is that I shouldn’t be doing any of these things, just as when I make a zip file I control the input, but I don’t actually write the zip header files.
 
 ## EPUB Zero and authoring formats
 
@@ -53,7 +51,8 @@ I think packaging can be a force for good. Packaging is a way to make all the in
  - The core technologies involved are already of interest to Google etc
  
  
-It seems like this model could work for both the ‘pure web; the book has it’s own UI’ situation and the ‘a reading system takes some content as input’ situation
+It seems like this model could work for both the ‘pure web; the book has it’s own UI’ situation and the ‘a reading system takes some content as input’ situation.
+
 Having a processing step as a major part of the process opens up lots of options. For example, the input folder could allow for an ONIX file full of metadata, which could then be translated into schema.org in the final package. Or the output could optionally be EPUB 2.0.1 :)
 
 ## How Would It Work?
